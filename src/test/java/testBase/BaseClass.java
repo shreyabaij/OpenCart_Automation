@@ -21,6 +21,7 @@ import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
 public class BaseClass {
@@ -30,10 +31,11 @@ public class BaseClass {
 	@SuppressWarnings("deprecation")
 	@BeforeClass(groups={"Sanity","Regression","Master"})
 	@Parameters({"os","browser"})
-	public void setup(String os, String br) throws IOException
-	{	
-		
-		
+	public void setup(@Optional("windows") String os,
+	                  @Optional("chrome") String br) throws IOException {
+
+	    System.out.println("OS = " + os);
+	    System.out.println("Browser = " + br);
 		//loading config.properties
 		FileReader file = new FileReader("./src/test/resources/config.properties");
 		p= new Properties();
